@@ -19,11 +19,11 @@ With vault you protect sensitive data in my case I use it to encrypt the users a
 You should start a server in DEV mode in order to create "secrets", and you will get these secrets through a  HTTP API.
 Example, the catalog-service.json contain:
 
-`{
-  "spring.datasource.username": "root",
+`{`
+  `"spring.datasource.username": "root",`
 
-  "spring.datasource.password": "admin"
-}`
+  `"spring.datasource.password": "admin"`
+`}` 
 
 Here I encrypted the user and password to connect to the MySql database  in the catalog-service component 
 with the following command: 
@@ -32,4 +32,4 @@ vault kv put secret/catalog-service @config/catalog-service.json
 `
 Here I told vault to store a secret called catalog-service with the file in the path "config/catalog-service.json" the @ means that vault will look for the file where is the information we want to encrypt.
 
-[For more information check Vault: ](https://www.vaultproject.io/)
+[For more information check Vault ](https://www.vaultproject.io/)
