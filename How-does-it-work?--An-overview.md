@@ -10,7 +10,7 @@ I am using basically spring cloud components as previously said so let me explai
 
 ## Eureka Server
 
-Eureka Server ins this case the **_service-registry_** holds the information about all microservices in the application. Every microservice will register in this component with that you will know relevant data about the microservices such as the ports and ip-address so you know what services are down and the ones that are up, also with this component you define a service-id for each microservice, you should implement the eureka server if you want to interact with the another spring cloud components the integration will be easier.
+Eureka Server in this case the **_service-registry_** holds the information about all microservices in the application. Each microservice will register in this component with that, you will know relevant data about the microservices such as the ports and ip-address so you know what services are down and the ones that are up, also with this component you define a service-id for each microservice, you should implement the eureka server if you want to interact with the another spring cloud components because the integration will be easier.
 
 For more information check : [Eureka Server](https://cloud.spring.io/spring-cloud-netflix/multi/multi_spring-cloud-eureka-server.html)
 
@@ -21,10 +21,10 @@ We will use the **spring-cloud-starter-netflix-ribbon** component.
 For more information check:[Netflix Ribbon](https://github.com/Netflix/ribbon)
 
 ## Hystrix
-Hystrix provides you with fault-tolerance functionalities so we can handle with issues when any microservice is down for example, in this case I use the fallBack method and circuitbreaker.
+Hystrix provides you with fault-tolerance functionalities so we can handle with issues when any microservice is down for example, in this case I use the fallBack method and circuit breaker.
 The first one is a method that will be called when something goes wrong with a microservice and  instead of return a exception you will call a especific funcionality and the circuit breaker will help you to avoid to propagate a exception among microservices because we know some microservices will need data provided by others microservices so you will end up with chain requests among your microservices.
 We will use the **spring-cloud-starter-netflix-hystrix**.
-And the _hystrix-dashboard_ is a component where you will visualize all the fallBack methods with some useful information about them.
+And the **_hystrix-dashboard_** is a component where you will visualize all the fallBack methods with some useful information about them.
 For more information check: [Hystrix](https://github.com/Netflix/Hystrix)
 
 ## Feign Client
@@ -32,15 +32,14 @@ It is basically a Rest client a component that will help you to call others micr
 For more information check: [OpenFeign](https://github.com/OpenFeign/feign)
 
 ## Sleuth
-It is a component that helps you to implement distributed tracing for your microservices, it is difficult to dealing with that because each
-microservice is a independent project itself so sleuth is very useful.
+It is a component that helps you to implement distributed tracing for your microservices, it is difficult to dealing with that because eachvmicroservice is a independent project itself so sleuth is very useful.
 We will use the **spring-cloud-starter-sleuth**
 
 For more information check: [Sleuth](https://spring.io/projects/spring-cloud-sleuth)
 
 ## Zipkin
 
-Because just with sleuth you will vizualize the logs in the console will be tedious to find a root origin in a request chain between microservices so with Zipkin helps gather timing data needed to troubleshoot latency problems, in this case I use Zipkin server as a docker container and just I will connect to the microservices, so we will use the **spring-cloud-starter-zipkin** .
+Because just with sleuth you will visualize the logs in the console, it will be tedious to find a bug root origin in a request chain between microservices so with Zipkin helps gather timing data needed to troubleshoot latency problems and visualize all the microservices involved in a chain request, in this case I use Zipkin server as a docker container and just I will connect to the microservices, so we will use the **spring-cloud-starter-zipkin** .
 For more information check:[Zipkin](https://zipkin.io/) 
 
 ## Spring Cloud gateway
@@ -50,4 +49,4 @@ for more information check: [Spring Cloud Gateway](https://spring.io/projects/sp
 
 ## More technologies
 
-In this case I used some of the most common technologies to build the microservices such as Spring Boot2, Spring Data, Maven, Junit, Mockito, Hamcrest, Lombok, MySql, H2 database, and Docker compose .
+In this case I used some of the most common technologies to build the microservices such as Spring Boot 2, Spring Data, Maven, Junit, Mockito, Hamcrest, Lombok, MySql, H2 database, and Docker compose .
